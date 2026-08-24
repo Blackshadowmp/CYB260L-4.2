@@ -1,0 +1,66 @@
+#Init
+#1.0.0
+#08/23/26
+AWSTemplateFormatVersion: '2010-09-09'
+Description: VPC spanning at least 3 Availability Zones in us-west-2
+
+Parameters:
+  VpcCidr:
+    Type: String
+    Default: 10.0.0.0/16
+    Description: CIDR block for the VPC
+
+Resources:
+  VPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: !Ref VpcCidr
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: VPC-stepea5555
+
+  # Three subnets ensure the VPC spans three Availability Zones.
+  SubnetAZ1:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      AvailabilityZone: us-west-2a
+      CidrBlock: 10.0.1.0/24
+      Tags:
+        - Key: Name
+          Value: VPC-stepea5555-subnet-us-west-2a
+
+  SubnetAZ2:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      AvailabilityZone: us-west-2b
+      CidrBlock: 10.0.2.0/24
+      Tags:
+        - Key: Name
+          Value: VPC-stepea5555-subnet-us-west-2b
+
+  SubnetAZ3:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      AvailabilityZone: us-west-2c
+      CidrBlock: 10.0.3.0/24
+      Tags:
+        - Key: Name
+          Value: VPC-stepea5555-subnet-us-west-2c
+
+Outputs:
+  VPCId:
+    Description: ID of the created VPC
+    Value: !Ref VPC
+
+  VPCName:
+    Description: Name tag of the VPC
+    Value: VPC-stepea5555
+
+  AvailabilityZones:
+    Description: Availability Zones used by the VPC subnets
+    Value: us-west-2a,us-west-2b,us-west-2c
